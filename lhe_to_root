@@ -1,8 +1,0 @@
-#!/bin/bash
-if [ "" -ne 2 ]; then
-  echo "Usage: ./lhe_to_root input_file output_file"
-  exit 1
-fi
-mkdir -p ../Inputs
-OUTPUT_FILE=../Inputs/$(basename $2)
-./lhe_to_root_binary "$1" "$OUTPUT_FILE"
