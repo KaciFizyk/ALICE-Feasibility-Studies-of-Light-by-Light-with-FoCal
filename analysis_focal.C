@@ -1,6 +1,20 @@
+/////////==================================================/////////
+/////////=========== Choose process to analyse ============/////////
+/////////==================================================/////////
+/////////======= 59 - gamma_gamma->gamma_gamma ============/////////
+/////////======= 56 - gamma_gamma->electron_positron ======/////////
+/////////==================================================/////////
+int process = 59;
+/////////==================================================/////////
+/////////=========== Output File Path and Name ============/////////
+/////////==================================================/////////
+TString directory = "/home/kzajac/ALICE/superchic/Outputs/focal/";
+TString output_filename = "new_output_alice_focal_ALL_TESCIOR.root";
+/////////==================================================/////////
+
 void analysis_focal(){ //main macro
 
-    TFile *file = TFile::Open("/home/kzajac/analysis_lbl/part2/Inputs/output_alice_focal.root"); // opens root file
+    TFile *file = TFile::Open("/home/kzajac/ALICE/superchic/Inputs/output_alice_focal.root"); // opens root file
     
     TTree *tree = (TTree*)file->Get("Tree");
     
@@ -30,125 +44,109 @@ void analysis_focal(){ //main macro
     int total_events = tree->GetEntries();
 
 
-    TH1F *h_pt = new TH1F("h_pt", "Transverse Momentum Distribution; #it{p}_{T} (GeV/c); Events / 0.15", 100, 0, 15);
-    TH1F *h_eta = new TH1F("h_eta", "Pseudorapidity Distribution; #it{#eta}; Events / 0.03", 100, -1, 6);
-    TH1F *h_phi = new TH1F("h_phi", "Azimuthal Angle Distribution; #it{#phi}; Events / 0.08", 100, -1, 7);
-    TH1F *h_rapidity = new TH1F("h_rapidity", "Rapidity Distribution; #it{y}; Events / 0.03", 100, -1, 6);
-    TH1F *h_m = new TH1F("h_m", "Mass of Particle Distribution; m_{#gamma} (GeV/c^{2}); Events / 5e-6", 100, -0.0001, 0.0001);
-    TH1F *h_energy = new TH1F("h_energy", "Energy of Particle Distribution; E (GeV); Events / 10 ", 100, 0, 1000);
-    TH1F *h_eventsize = new TH1F("h_eventsize", "Event Size; Size of event; Events / 1", 30, 0, 30);
-    TH1F *h_acoplanarity = new TH1F("h_acoplanarity", "Acoplanarity Distribution; 1-|#Delta #phi / #pi|; Events / 0.0012", 100, 0, 0.12);
-    TH1F *h_invmass = new TH1F("h_invmass", "Invariant Mass Distribution; M_{#gamma#gamma} (GeV/c^{2}); Events / 0.5", 100, 0, 50);
-    TH1F *h_R = new TH1F("h_R", "Angular Distance - #it{#Delta R} Distribution; #sqrt{(#Delta #eta)^{2}+(#Delta #phi)^{2}}; Events / 0.02", 100, 2.5, 4.5);
-    TH1F *h_deltaphi = new TH1F("h_deltaphi", "#it{#Delta #phi} between two photons Distribution; #Delta #phi; Events / 0.005", 100, 2.7, 3.2);
-    TH1F *h_ptsum = new TH1F("h_ptsum", "Transverse Momentum for system of two photons Distribution; #it{p_{T}} (GeV/c); Events / 0.003", 100, 0, 0.3);
+    TH1F *h_pt = new TH1F("h_pt", "Transverse Momentum; #it{p}_{T} (GeV/c); Events", 50, 0, 15);
+    TH1F *h_eta = new TH1F("h_eta", "Pseudorapidity; #it{#eta}; Events", 50, -1, 6);
+    TH1F *h_phi = new TH1F("h_phi", "Azimuthal Angle; #it{#phi}; Events", 50, -1, 7);
+    TH1F *h_rapidity = new TH1F("h_rapidity", "Rapidity; #it{y}; Events", 50, -1, 6);
+    TH1F *h_eventsize = new TH1F("h_eventsize", "Event Size; Size of event; Events", 50, 0, 30);
+    TH1F *h_acoplanarity = new TH1F("h_acoplanarity", "Acoplanarity; 1-|#Delta #phi / #pi|; Events", 50, 0, 0.12);
+    TH1F *h_invmass = new TH1F("h_invmass", "Invariant Mass Distribution; M_{#gamma#gamma} (GeV/c^{2}); Events", 50, 0, 40);
+    TH1F *h_deltaphi = new TH1F("h_deltaphi", "#it{#Delta #phi} between two particles; #Delta #phi; Events", 50, 2.7, 3.2);
+    TH1F *h_ptsum = new TH1F("h_ptsum", "Transverse Momentum for system of two particles; #it{p_{T}} (GeV/c); Events", 50, 0, 0.3);
 
-    TH1F *h_ptmore = new TH1F("h_ptmore", "Transverse Momentum - more energetic photon; #it{p}_{T} (GeV/c); Events / 0.15", 100, 0, 15);
-    TH1F *h_etamore = new TH1F("h_etamore", "Pseudorapidity - more energetic photon; #it{#eta}; Events / 0.03", 100, -1, 6);
-    TH1F *h_phimore = new TH1F("h_phimore", "Azimuthal Angle - more energetic photon; #it{#phi}; Events / 0.08", 100, -4, 4);
-    TH1F *h_ptless = new TH1F("h_ptless", "Transverse Momentum - less energetic photon; #it{p}_{T} (GeV/c); Events / 0.15", 100, 0, 15);
-    TH1F *h_etaless = new TH1F("h_etaless", "Pseudorapidity - less energetic photon; #it{#eta}; Events / 0.03", 100, -1, 6);
-    TH1F *h_philess = new TH1F("h_philess", "Azimuthal Angle - less energetic photon; #it{#phi}; Events / 0.08", 100, -4, 4);
+    TH1F *h_ptmore = new TH1F("h_ptmore", "Transverse Momentum - more energetic particle; #it{p}_{T} (GeV/c); Events", 50, 0, 15);
+    TH1F *h_etamore = new TH1F("h_etamore", "Pseudorapidity - more energetic particle; #it{#eta}; Events", 50, -1, 6);
+    TH1F *h_phimore = new TH1F("h_phimore", "Azimuthal Angle - more energetic particle; #it{#phi}; Events", 50, -4, 4);
+    TH1F *h_ptless = new TH1F("h_ptless", "Transverse Momentum - less energetic particle; #it{p}_{T} (GeV/c); Events", 50, 0, 15);
+    TH1F *h_etaless = new TH1F("h_etaless", "Pseudorapidity - less energetic particle; #it{#eta}; Events", 50, -1, 6);
+    TH1F *h_philess = new TH1F("h_philess", "Azimuthal Angle - less energetic particle; #it{#phi}; Events", 50, -4, 4);
 
-    TH1F *h_sc_asymmetry = new TH1F("h_sc_asymmetry", "Scalar Asymmetry Distribution; A_{s}; Events / 0.003", 100, -0.05, 0.25);
-    TH1F *h_vec_asymmetry = new TH1F("h_vec_asymmetry", "Vector Asymmetry Distribution; A_{v}; Events / 5", 100, 0, 500);
+    TH1F *h_sc_asymmetry = new TH1F("h_sc_asymmetry", "Scalar Asymmetry; A_{s}; Events", 50, -0.05, 0.25);
+    TH1F *h_vec_asymmetry = new TH1F("h_vec_asymmetry", "Vector Asymmetry; A_{v}; Events", 50, 0, 500);
 
-    TH2F *h_PtvsM = new TH2F("h_PtvsM", "Transverse Momentum vs Invariant Mass; M_{#gamma#gamma}; #it{p_{T}}; Events", 100,1, 6, 100, 0, 0.15);
-    TH2F *h_AsvsM = new TH2F("h_AsvsM", "Scalar Asymmetry vs Invariant Mass; M_{#gamma#gamma}; A_{s}; Events", 100,1, 6, 100, 0, 0.1);
-    TH2F *h_AvvsM = new TH2F("h_AvvsM", "Vector Asymmetry vs Invariant Mass; M_{#gamma#gamma}; A_{v}; Events", 100,1, 6, 100, 0, 500);
-    TH2F *h_AcovsM = new TH2F("h_AcovsM", "Acoplanarity vs Invariant Mass; M_{#gamma#gamma}; 1-|#Delta #phi / #pi|; Events", 100, 1, 6, 100, 0, 0.05);
+    TH2F *h_PtvsM = new TH2F("h_PtvsM", "Transverse Momentum vs Invariant Mass; M_{#gamma#gamma}; #it{p_{T}}; Events", 50,1, 6, 50, 0, 0.15);
+    TH2F *h_AsvsM = new TH2F("h_AsvsM", "Scalar Asymmetry vs Invariant Mass; M_{#gamma#gamma}; A_{s}; Events", 50,1, 6, 50, 0, 0.1);
+    TH2F *h_AvvsM = new TH2F("h_AvvsM", "Vector Asymmetry vs Invariant Mass; M_{#gamma#gamma}; A_{v}; Events", 50,1, 6, 50, 0, 500);
+    TH2F *h_AcovsM = new TH2F("h_AcovsM", "Acoplanarity vs Invariant Mass; M_{#gamma#gamma}; 1-|#Delta #phi / #pi|; Events", 50, 1, 6, 50, 0, 0.05);
+
+    TH1F *h_cutflow = new TH1F("h_cutflow", "Cutflow; Cuts; Events", 6, 0, 6);
+    h_cutflow->GetXaxis()->SetBinLabel(1,"All");
+    h_cutflow->GetXaxis()->SetBinLabel(2,"Without showering");
+    h_cutflow->GetXaxis()->SetBinLabel(3,"Detector fid. reg.");
+    h_cutflow->GetXaxis()->SetBinLabel(4,"pT > 1 GeV");
+    h_cutflow->GetXaxis()->SetBinLabel(5,"pT > 2 GeV");
+
+    TH1F *h_y_coordinate = new TH1F("h_y_coordinate", "Y coordinate; y [cm]; Events", 50, -52, 52);
+    TH1F *h_x_coordinate = new TH1F("h_x_coordinate", "X coordinate; x [cm]; Events", 50, -48, 48);
+
+    // First Cut -> Both particles p_T > 1 GeV
+    TH1F *h_pt1 = new TH1F("h_pt1", "Transverse Momentum; #it{p_{T}} (GeV/c); Events", 50, 0, 15);
+    TH1F *h_eta1 = new TH1F("h_eta1", "Pseudorapidity ; #it{#eta}; Events", 50, -1, 6);
+    TH1F *h_phi1 = new TH1F("h_phi1", "Azimuthal Angle; #it{#phi}; Events", 50, -1, 7);
+    TH1F *h_rapidity1 = new TH1F("h_rapidity1", "Rapidity; #it{y}; Events", 50, -1, 6);
+    TH1F *h_acoplanarity1 = new TH1F("h_acoplanarity1", "Acoplanarity ; 1-|#Delta #phi / #pi|; Events", 50, 0, 0.06);
+    TH1F *h_invmass1 = new TH1F("h_invmass1", "Invariant Mass; M_{#gamma#gamma} (GeV/c^{2}); Events", 50, 0, 50);
+    TH1F *h_deltaphi1 = new TH1F("h_deltaphi1", "#Delta #phi between two particles ; #Delta #phi; Events", 50, 2.9, 3.2);
+    TH1F *h_ptsum1 = new TH1F("h_ptsum1", "Transverse Momentum for system of two particles ; #it{p_{T}} (GeV/c); Events", 50, 0, 0.3);
+    TH1F *h_sc_asymmetry1 = new TH1F("h_sc_asymmetry1", "Scalar Asymmetry; A_{s}; Events", 50, 0, 0.15);
+    TH1F *h_vec_asymmetry1 = new TH1F("h_vec_asymmetry1", "Vector Asymmetry; A_{v}; Events", 50, 0, 500);
+
+    // Second Cut -> Both particles p_T > 2 GeV
+    TH1F *h_pt2 = new TH1F("h_pt2", "Transverse Momentum ; #it{p_{T}} (GeV/c); Events", 50, 0, 15);
+    TH1F *h_eta2 = new TH1F("h_eta2", "Pseudorapidity ; it{#eta}; Events", 50, -1, 6);
+    TH1F *h_phi2 = new TH1F("h_phi2", "Azimuthal Angle ; it{#phi}; Events", 50, -1, 7);
+    TH1F *h_rapidity2 = new TH1F("h_rapidity2", "Rapidity; #it{y}; Events", 50, -1, 6);
+    TH1F *h_acoplanarity2 = new TH1F("h_acoplanarity2", "Acoplanarity ; 1-|#Delta #phi / #pi|; Events", 50, -0.005, 0.035);
+    TH1F *h_invmass2 = new TH1F("h_invmass2", "Invariant Mass ; M_{#gamma#gamma} (GeV/c^{2}); Events", 50, 0, 50);
+    TH1F *h_deltaphi2 = new TH1F("h_deltaphi2", "#Delta #phi between two particles; #Delta #phi; Events", 50, 3.06, 3.16);
+    TH1F *h_ptsum2 = new TH1F("h_ptsum2", "Transverse Momentum for system of two particles ; #it{p_{T}} (GeV/c); Events", 50, 0, 0.3);
+    TH1F *h_sc_asymmetry2 = new TH1F("h_sc_asymmetry2", "Scalar Asymmetry ; A_{s}; Events", 50, 0, 0.1);
+    TH1F *h_vec_asymmetry2 = new TH1F("h_vec_asymmetry2", "Vector Asymmetry ; A_{v}; Events", 50, 0, 500);
     
-    TH2F *h_PtvsMcut = new TH2F("h_PtvsMcut", "Transverse Momentum vs Invariant Mass - cut; M_{#gamma#gamma}; #it{p_{T}}; Events", 100,4, 5, 100, 0, 0.15);
-    TH2F *h_AsvsMcut = new TH2F("h_AsvsMcut", "Scalar Asymmetry vs Invariant Mass - cut; M_{#gamma#gamma}; A_{s}; Events", 100,4, 5, 100, 0, 0.03);
-    TH2F *h_AcovsMcut = new TH2F("h_AcovsMcut", "Acoplanarity vs Invariant Mass - cut; M_{#gamma#gamma}; 1-|#Delta #phi / #pi|; Events", 100,4, 5, 100, 0, 0.02);
-
-    TH1F *h_events = new TH1F("h_events", "Number of events / cuts; Cuts; Events", 6, 0, 6);
-
-    // First Cut -> Both photons p_T > 1 GeV
-    TH1F *h_pt1 = new TH1F("h_pt1", "Transverse Momentum Distribution; #it{p_{T}} (GeV/c); Events / 0.15", 100, 0, 15);
-    TH1F *h_eta1 = new TH1F("h_eta1", "Pseudorapidity Distribution ; #it{#eta}; Events / 0.03", 100, -1, 6);
-    TH1F *h_phi1 = new TH1F("h_phi1", "Azimuthal Angle Distribution; #it{#phi}; Events / 0.08", 100, -1, 7);
-    TH1F *h_rapidity1 = new TH1F("h_rapidity1", "Rapidity Distribution; #it{y}; Events / 0.03", 100, -1, 6);
-    TH1F *h_m1 = new TH1F("h_m", "Mass of Particle Distribution; m_{#gamma} (GeV/c^{2}); Events / 5e-6", 100, -0.0001, 0.0001);
-    TH1F *h_energy1 = new TH1F("h_energy1", "Energy of Particle Distribution; E (GeV); Events / 10 ", 100, 0, 1000);
-    TH1F *h_eventsize1 = new TH1F("h_eventsize1", "Event Size Distribution ; Size of event; Events / 1", 30, 0, 30);
-    TH1F *h_acoplanarity1 = new TH1F("h_acoplanarity1", "Acoplanarity Distribution ; 1-|#Delta #phi / #pi|; Events / 0.0006", 100, 0, 0.06);
-    TH1F *h_invmass1 = new TH1F("h_invmass1", "Invariant Mass Distribution ; M_{#gamma#gamma} (GeV/c^{2}); Events / 0.5", 100, 0, 50);
-    TH1F *h_R1 = new TH1F("h_R1", "Angular Distance - #Delta R ; #sqrt{(#Delta #eta)^{2}+(#Delta #phi)^{2}}; Events / 0.02", 100, 2.8, 4.8);
-    TH1F *h_deltaphi1 = new TH1F("h_deltaphi1", "#Delta #phi between photons ; #Delta #phi; Events / 0.003", 100, 2.9, 3.2);
-    TH1F *h_ptsum1 = new TH1F("h_ptsum1", "Transverse Momentum for system of two photons ; #it{p_{T}} (GeV/c); Events / 0.003", 100, 0, 0.3);
-    
-    TH1F *h_ptmore1 = new TH1F("h_ptmore1", "Transverse Momentum - more energetic photon ; #it{p_{T}} (GeV/c); Events / 0.15", 100, 0, 15);
-    TH1F *h_etamore1 = new TH1F("h_etamore1", "Pseudorapidity - more energetic photon ; #it{#eta}; Events / 0.03", 100, -1, 6);
-    TH1F *h_phimore1 = new TH1F("h_phimore1", "Azimuthal Angle - more energetic photon ; #it{#phi}; Events / 0.08", 100, -4, 4);
-    TH1F *h_ptless1 = new TH1F("h_ptless1", "Transverse Momentum - less energetic photon ; #it{#p_{T}} (GeV/c); Events / 0.15", 100, 0, 15);
-    TH1F *h_etaless1 = new TH1F("h_etaless1", "Pseudorapidity - less energetic photon ; #it{#eta}; Events / 0.03", 100, -1, 6);
-    TH1F *h_philess1 = new TH1F("h_philess1", "Azimuthal Angle - less energetic photon ; #it{#phi}; Events / 0.08", 100, -4, 4);
-    TH1F *h_sc_asymmetry1 = new TH1F("h_sc_asymmetry1", "Scalar Asymmetry Distribution ; A_{s}; Events / 0.0015", 100, 0, 0.15);
-    TH1F *h_vec_asymmetry1 = new TH1F("h_vec_asymmetry1", "Vector Asymmetry Distribution ; A_{v}; Events / 5", 100, 0, 500);
-
-    // Second Cut -> Both photons p_T > 2 GeV
-    TH1F *h_pt2 = new TH1F("h_pt2", "Transverse Momentum ; #it{p_{T}} (GeV/c); Events / 0.3", 50, 0, 15);
-    TH1F *h_eta2 = new TH1F("h_eta2", "Pseudorapidity ; it{#eta}; Events / 0.06", 50, -1, 6);
-    TH1F *h_phi2 = new TH1F("h_phi2", "Azimuthal Angle ; it{#phi}; Events / 0.16", 50, -1, 7);
-    TH1F *h_rapidity2 = new TH1F("h_rapidity2", "Rapidity Distribution; #it{y}; Events / 0.06", 50, -1, 6);
-    TH1F *h_m2 = new TH1F("h_m", "Mass of Particle Distribution; m_{#gamma} (GeV/c^{2}); Events / 4e-6", 50, -0.0001, 0.0001);
-    TH1F *h_energy2 = new TH1F("h_energy2", "Energy of Particle Distribution; E (GeV); Events / 20 ", 50, 0, 1000);
-    TH1F *h_eventsize2 = new TH1F("h_eventsize2", "Event Size ; Size of event; Events / 1", 30, 0, 30);
-    TH1F *h_acoplanarity2 = new TH1F("h_acoplanarity2", "Acoplanarity ; 1-|#Delta #phi / #pi|; Events / 0.0008", 50, -0.005, 0.035);
-    TH1F *h_invmass2 = new TH1F("h_invmass2", "Invariant Mass ; M_{#gamma#gamma} (GeV/c^{2}); Events / 1", 50, 0, 50);
-    TH1F *h_R2 = new TH1F("h_R2", "Angular Distance - #Delta R ; #sqrt{(#Delta #eta)^{2}+(#Delta #phi)^{2}}; Events / 0.012", 50, 2.9, 4.5);
-    TH1F *h_deltaphi2 = new TH1F("h_deltaphi2", "#Delta #phi ; #Delta #phi; Events / 0.002", 50, 3.06, 3.16);
-    TH1F *h_ptsum2 = new TH1F("h_ptsum2", "Transverse Momentum for system of two photons ; #it{p_{T}} (GeV/c); Events / 0.006", 50, 0, 0.3);
-    
-    TH1F *h_ptmore2 = new TH1F("h_ptmore2", "Transverse Momentum - more energetic photon ; #it{p_{T}} (GeV/c); Events / 0.3", 50, 0, 15);
-    TH1F *h_etamore2 = new TH1F("h_etamore2", "Pseudorapidity - more energetic photon ; #it{#eta}; Events / 0.06", 50, -1, 6);
-    TH1F *h_phimore2 = new TH1F("h_phimore2", "Azimuthal Angle - more energetic photon ; #it{#phi}; Events / 0.16", 50, -4, 4);
-    TH1F *h_ptless2 = new TH1F("h_ptless2", "Transverse Momentum - less energetic photon ; #it{#p_{T}} (GeV/c); Events / 0.3", 50, 0, 15);
-    TH1F *h_etaless2 = new TH1F("h_etaless2", "Pseudorapidity - less energetic photon ; #it{#eta}; Events / 0.06", 50, -1, 6);
-    TH1F *h_philess2 = new TH1F("h_philess2", "Azimuthal Angle - less energetic photon ; #it{#phi}; Events / 0.16", 50, -4, 4);
-    TH1F *h_sc_asymmetry2 = new TH1F("h_sc_asymmetry2", "Scalar Asymmetry ; A_{s}; Events / 0.002", 50, 0, 0.1);
-    TH1F *h_vec_asymmetry2 = new TH1F("h_vec_asymmetry2", "Vector Asymmetry ; A_{v}; Events / 10", 50, 0, 500);
-    
-
-    TH1F *h_y_coordinate = new TH1F("h_y_coordinate", "Y coordinate Distribution; y [cm]; Events", 100, -52, 52);
-    TH1F *h_x_coordinate = new TH1F("h_x_coordinate", "X coordinate Distribution; x [cm]; Events", 100, -48, 48);
     
     //////// ======== MAIN LOOP ======== /////////
 
     std::cout << "Generation over loop ..." << std::endl;
+	
             
-    for (int i=0; i<total_events; i++){
+    for (int i = 0; i < total_events; i++){
 
         tree->GetEntry(i);
         
-        std::vector<int> photons_indexes;
+        std::vector<int> particles_indexes;
         
-        h_events->Fill(0);
+        h_cutflow->Fill(0); // All
         
-        if (eventsize != 7) {continue;}
+        if (eventsize != 7) {continue;} // Rejecting showering events
 
-        cout << "Event: " << i << endl;
-        h_events->Fill(1);
+        cout << "Event: " << i+1 << endl;
+
+        h_cutflow->Fill(1); // Without showering
         
         for (int j = 0; j < px->size(); j++){
 
+            if (process == 59){
+                if ((*pdg)[j] == 22 && (*isfinal)[j] == 1){
 
-            if ((*pdg)[j] == 22 && (*isfinal)[j] == 1){
-
-                photons_indexes.push_back(j);
-                h_eventsize->Fill(eventsize);
-
+                    particles_indexes.push_back(j);
+                    h_eventsize->Fill(eventsize);
                 }
             }
+            else if (process == 56){
+                if (((*pdg)[j] == 11 or (*pdg)[j] == -11) && (*isfinal)[j] == 1){
+
+                    particles_indexes.push_back(j);
+                    h_eventsize->Fill(eventsize);
+                }
+            }
+        }
 
         
-        if (photons_indexes.size() == 2){
+        if (particles_indexes.size() == 2){
             
-            h_events->Fill(2);
             
-            int index_1 = photons_indexes.at(0);
-            int index_2 = photons_indexes.at(1);
+            int index_1 = particles_indexes.at(0);
+            int index_2 = particles_indexes.at(1);
             p1.SetPxPyPzE(px->at(index_1), py->at(index_1), pz->at(index_1), E->at(index_1));
             p2.SetPxPyPzE(px->at(index_2), py->at(index_2), pz->at(index_2), E->at(index_2));
             
@@ -157,21 +155,18 @@ void analysis_focal(){ //main macro
             
 			double_t eta1 = p1.Eta();
             double_t eta2 = p2.Eta();
+
+            double_t phi1 = p1.Phi() + TMath::Pi();
+            double_t phi2 = p2.Phi() + TMath::Pi();
              
             double_t rapidity1 = p1.Rapidity();
 			double_t rapidity2 = p2.Rapidity();
-			
-			double_t phi1 = p1.Phi() + TMath::Pi();
-            double_t phi2 = p2.Phi() + TMath::Pi();
             
             double_t delta_phi = TMath::Abs(phi1 - phi2);
             if (delta_phi > TMath::Pi()){delta_phi = 2 * TMath::Pi() - delta_phi;}
             double_t acoplanarity = 1 - delta_phi / TMath::Pi();
             
             double_t invmass = (p1 + p2).M();
-            
-            double_t delta_eta = TMath::Abs(eta1 - eta2);
-            double_t R = TMath::Sqrt(delta_eta * delta_eta + delta_phi * delta_phi);
             
             TVector2 pt_sum(px->at(index_1) + px->at(index_2), py->at(index_1) + py->at(index_2));
             double_t pt_2y = pt_sum.Mod();
@@ -183,7 +178,7 @@ void analysis_focal(){ //main macro
             double_t e2 = p2.E();
             
             double_t radian = 57.295779;
-
+             
             // Coordinates (x,y) of particle from pseudorapidity eta and phi angle
             // 700 corresponds to lenght 7m which FoCal is away from IP
 
@@ -195,19 +190,30 @@ void analysis_focal(){ //main macro
             double_t y2 = 700 * TMath::Tan(theta2) * TMath::Sin(phi2);
             double_t x2 = 700 * TMath::Tan(theta2) * TMath::Cos(phi2);
            
-            // FOCAL - rectangle
 
             h_x_coordinate->Fill(x1);
             h_x_coordinate->Fill(x2);
             h_y_coordinate->Fill(y1);
             h_y_coordinate->Fill(y2);
 
-            if (
-                (TMath::Abs(y1) < 31.2 && TMath::Abs(x1) < 46.6 && eta1 < 5.3)
-                and
-                (TMath::Abs(y2) < 31.2 && TMath::Abs(x2) < 46.6 && eta2 < 5.3)
-               )
-            {
+            // FOCAL - big rectangle
+
+            // if (
+            //     (TMath::Abs(y1) < 50.6 && TMath::Abs(x1) < 46.6 && eta1 < 5.3)
+            //     and
+            //     (TMath::Abs(y2) < 50.6 && TMath::Abs(x2) < 46.6 && eta2 < 5.3)
+            //    )
+            // {
+
+
+            // FOCAL - small rectangle
+
+            // if (
+            //     (TMath::Abs(y1) < 31.2 && TMath::Abs(x1) < 46.6 && eta1 < 5.3)
+            //     and
+            //     (TMath::Abs(y2) < 31.2 && TMath::Abs(x2) < 46.6 && eta2 < 5.3)
+            //    )
+            // {
 
             //FOCAL - all
             // if (
@@ -230,22 +236,27 @@ void analysis_focal(){ //main macro
 			// 	(eta2 < 5.3 && eta2 > 4.3)
             // ) 
             // ){
-
-            h_events->Fill(3); 
+            
+            
+            h_cutflow->Fill(2); // Detector fiducial region
 			
-        
             h_pt->Fill(pt1);
             h_pt->Fill(pt2);
+            
             h_eta->Fill(eta1);
             h_eta->Fill(eta2);
+            
             h_rapidity->Fill(rapidity1);
             h_rapidity->Fill(rapidity2);
+  
             h_phi->Fill(phi1);
             h_phi->Fill(phi2);
-            h_deltaphi->Fill(delta_phi);
+
+            h_deltaphi->Fill(delta_phi); 
             h_acoplanarity->Fill(acoplanarity);
+
             h_invmass->Fill(invmass);
-            h_R->Fill(R);
+
             h_ptsum->Fill(pt_2y);
             
             if (p1.E() > p2.E()){
@@ -270,23 +281,17 @@ void analysis_focal(){ //main macro
             
             h_sc_asymmetry->Fill(scalar_asymmetry);
             h_vec_asymmetry->Fill(vector_asymmetry);
-            
-            h_energy->Fill(e1);
-            h_energy->Fill(e2);
 
             h_PtvsM->Fill(invmass, pt_2y);
             h_AsvsM->Fill(invmass, scalar_asymmetry);
             h_AvvsM->Fill(invmass, vector_asymmetry);
             h_AcovsM->Fill(invmass, acoplanarity);
 
-            h_PtvsMcut->Fill(invmass, pt_2y);
-            h_AsvsMcut->Fill(invmass, scalar_asymmetry);
-            h_AcovsMcut->Fill(invmass, acoplanarity);
 			
-    // Both photons p_T > 1 GeV
+    // Both particles p_T > 1 GeV
     if (p1.Pt() > 1 and p2.Pt() > 1){
             
-            h_events->Fill(4);
+            h_cutflow->Fill(3);
             
             h_pt1->Fill(pt1);
             h_pt1->Fill(pt2);
@@ -296,42 +301,18 @@ void analysis_focal(){ //main macro
             h_phi1->Fill(phi2);
             h_rapidity1->Fill(rapidity1);
             h_rapidity1->Fill(rapidity2);
-            h_eventsize1->Fill(eventsize);
             h_acoplanarity1->Fill(acoplanarity);
-            h_energy1->Fill(e1);
-            h_energy1->Fill(e2);
             h_invmass1->Fill(invmass);
-            h_R1->Fill(R);
             h_deltaphi1->Fill(delta_phi);
             h_ptsum1->Fill(pt_sum.Mod());
-            
-            if (p1.E() > p2.E()){
-           
-            h_ptmore1->Fill(pt1);
-            h_etamore1->Fill(eta1);
-            h_phimore1->Fill(phi1);
-            h_ptless1->Fill(pt2);
-            h_etaless1->Fill(eta2);
-            h_philess1->Fill(phi2);
-
-            }
-            else if(p2.E() > p1.E()){
-            
-            h_ptmore1->Fill(pt2);
-            h_etamore1->Fill(eta2);
-            h_phimore1->Fill(phi2);
-            h_ptless1->Fill(pt1);
-            h_etaless1->Fill(eta1);
-            h_philess1->Fill(phi1);
-            }
             h_sc_asymmetry1->Fill(scalar_asymmetry);
             h_vec_asymmetry1->Fill(vector_asymmetry);    
     }
 
-    // Both photons p_T > 2 GeV
+    // Both particles p_T > 2 GeV
     if (p1.Pt() > 2 and p2.Pt() >2){
             
-            h_events->Fill(5);
+            h_cutflow->Fill(4);
             
             h_pt2->Fill(pt1);
             h_pt2->Fill(pt2);
@@ -341,40 +322,17 @@ void analysis_focal(){ //main macro
             h_phi2->Fill(phi2);
             h_rapidity2->Fill(rapidity1);
             h_rapidity2->Fill(rapidity2);
-            h_eventsize2->Fill(eventsize);
             h_acoplanarity2->Fill(acoplanarity);
-            h_energy2->Fill(e1);
-            h_energy2->Fill(e2);
             h_invmass2->Fill(invmass);
-            h_R2->Fill(R);
             h_deltaphi2->Fill(delta_phi);
             h_ptsum2->Fill(pt_sum.Mod());
-            
-            if (p1.E() > p2.E()){
-           
-            h_ptmore2->Fill(pt1);
-            h_etamore2->Fill(eta1);
-            h_phimore2->Fill(phi1);
-            h_ptless2->Fill(pt2);
-            h_etaless2->Fill(eta2);
-            h_philess2->Fill(phi2);
-
-            }
-            else if(p2.E() > p1.E()){
-            
-            h_ptmore2->Fill(pt2);
-            h_etamore2->Fill(eta2);
-            h_phimore2->Fill(phi2);
-            h_ptless2->Fill(pt1);
-            h_etaless2->Fill(eta1);
-            h_philess2->Fill(phi1);
-            }
             h_sc_asymmetry2->Fill(scalar_asymmetry);
             h_vec_asymmetry2->Fill(vector_asymmetry);    
         }
 
-        }
-        photons_indexes.clear();
+            
+        //}
+        particles_indexes.clear();
     }
 }
     
@@ -383,16 +341,17 @@ void analysis_focal(){ //main macro
 
 
     //////// ======== HISTOGRAMS SAVING TO NEW .ROOT FILE ======== /////////
-
-    TFile *newfile = new TFile("/home/kzajac/analysis_lbl/part2/Outputs/focal/new_output_alice_focal_ALL_rectangle.root", "RECREATE");
+    
+    TString full_path = directory + output_filename;
+    
+    TFile *newfile = new TFile(full_path, "RECREATE");
 
     newfile->cd();
 
-    // saving entries without showering (no. of particles in event == 7)
     TDirectory *maindir = newfile->mkdir("Entries_without_showering");
     maindir->cd();
     
-    h_events->Write();
+    h_cutflow->Write();
     
     TDirectory *dir1 = maindir->mkdir("Without_Cut"); // all entries
     dir1->cd();
@@ -401,12 +360,9 @@ void analysis_focal(){ //main macro
     h_eta->Write();
     h_phi->Write();
     h_rapidity->Write();
-    h_m->Write();
-    h_energy->Write();
     h_eventsize->Write();
     h_acoplanarity->Write();
     h_invmass->Write();
-    h_R->Write();
     h_deltaphi->Write();
     h_ptsum->Write();
     
@@ -424,13 +380,10 @@ void analysis_focal(){ //main macro
     h_AsvsM->Write();
     h_AvvsM->Write();
     h_AcovsM->Write();
-    h_PtvsMcut->Write();
-    h_AsvsMcut->Write();
-    h_AcovsMcut->Write();
 
-	h_x_coordinate->Write();
+    h_x_coordinate->Write();
     h_y_coordinate->Write();
-
+	
     newfile->cd();
     maindir->cd();
     
@@ -441,22 +394,10 @@ void analysis_focal(){ //main macro
     h_eta1->Write();
     h_phi1->Write();
     h_rapidity1->Write();
-    h_m1->Write();
-    h_energy1->Write();
-    h_eventsize1->Write();
     h_acoplanarity1->Write();
     h_invmass1->Write();
-    h_R1->Write();
     h_deltaphi1->Write();
     h_ptsum1->Write();
-    
-    h_ptmore1->Write();
-    h_etamore1->Write();
-    h_phimore1->Write();
-    h_ptless1->Write();
-    h_etaless1->Write();
-    h_philess1->Write();
-
     h_sc_asymmetry1->Write();
     h_vec_asymmetry1->Write();
 
@@ -470,22 +411,10 @@ void analysis_focal(){ //main macro
     h_eta2->Write();
     h_phi2->Write();
     h_rapidity2->Write();
-    h_m2->Write();
-    h_energy2->Write();
-    h_eventsize2->Write();
     h_acoplanarity2->Write();
     h_invmass2->Write();
-    h_R2->Write();
     h_deltaphi2->Write();
     h_ptsum2->Write();
-    
-    h_ptmore2->Write();
-    h_etamore2->Write();
-    h_phimore2->Write();
-    h_ptless2->Write();
-    h_etaless2->Write();
-    h_philess2->Write();
-
     h_sc_asymmetry2->Write();
     h_vec_asymmetry2->Write();
 
