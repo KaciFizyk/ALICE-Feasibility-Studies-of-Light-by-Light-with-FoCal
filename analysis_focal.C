@@ -50,7 +50,7 @@ void analysis_focal(){ //main macro
     TH1F *h_rapidity = new TH1F("h_rapidity", "Rapidity; #it{y}; Events", 50, -1, 6);
     TH1F *h_eventsize = new TH1F("h_eventsize", "Event Size; Size of event; Events", 50, 0, 30);
     TH1F *h_acoplanarity = new TH1F("h_acoplanarity", "Acoplanarity; 1-|#Delta #phi / #pi|; Events", 50, 0, 0.12);
-    TH1F *h_invmass = new TH1F("h_invmass", "Invariant Mass Distribution; M_{#gamma#gamma} (GeV/c^{2}); Events", 50, 0, 40);
+    TH1F *h_invmass = new TH1F("h_invmass", "Invariant Mass Distribution; M_{#gamma#gamma} (GeV/c^{2}); Events", 50, 0, 50);
     TH1F *h_deltaphi = new TH1F("h_deltaphi", "#it{#Delta #phi} between two particles; #Delta #phi; Events", 50, 2.7, 3.2);
     TH1F *h_ptsum = new TH1F("h_ptsum", "Transverse Momentum for system of two particles; #it{p_{T}} (GeV/c); Events", 50, 0, 0.3);
 
