@@ -1,7 +1,7 @@
 /////////==================================================/////////
 /////////=================global variables=================/////////
 /////////==================================================/////////
-double exp_lumi = 4.0; //expected luminosity
+double exp_lumi = 3.0; //expected luminosity
 const TString histogram_path = "/Entries_without_showering/Without_Cut/h_invmass";
 const TString histogram_path_pt1 = "/Entries_without_showering/First_Cut/h_invmass1";
 const TString histogram_path_pt2 = "/Entries_without_showering/Second_Cut/h_invmass2";
@@ -33,7 +33,7 @@ void correct_hist(TH1F *hist, float scale_factor, Color_t color) {
     hist->SetMinimum(1);
     hist->SetMaximum(100000);
     hist->GetXaxis()->SetRangeUser(1, 5);
-    hist->GetYaxis()->SetTitle("Events/2");
+    hist->GetYaxis()->SetTitle("Events/0.5");
     hist->SetTitle(0);
     
 }
@@ -44,7 +44,7 @@ void draw_ALICE_text(){
     ALICE_Text.SetTextSize(0.04);
     ALICE_Text.SetTextFont(32);
     ALICE_Text.DrawLatexNDC(0.35, 0.84, "#sqrt{s_{NN}}= 5.36 TeV, UPC");
-    ALICE_Text.DrawLatexNDC(0.35,0.78, "3.4 < #eta^{#gamma1#gamma2} < 5.8");
+    ALICE_Text.DrawLatexNDC(0.35,0.78, "3.2 < #eta^{#gamma1#gamma2} < 5.8");
     TString luminosity_text = Form("L = %.0f nb^{-1}", exp_lumi);
     ALICE_Text.DrawLatexNDC(0.35, 0.73, luminosity_text);
 }
@@ -52,25 +52,33 @@ void draw_ALICE_text(){
 void focal(){
 	/////////==================================================/////////
 	/////////================OPENING HISTOGRAMS================/////////
-	TFile *file1 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/focal/new_output_alice_focal_ALL.root");
-    TFile *file2 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/focal/new_output_alice_focal_3.4-5.3.root");
-    TFile *file3 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/focal/new_output_alice_focal_4.3-5.3.root");
-    TFile *file4 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/focal/new_output_alice_focal_ALL_rectangle.root");
+	TFile *file1 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/focal/new_output_alice_focal_ALL.root");
+    TFile *file2 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/focal/new_output_alice_focal_3.2-5.3.root");
+    TFile *file3 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/focal/new_output_alice_focal_big_rectangle.root");
+    TFile *file4 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/focal/new_output_alice_focal_3.4-5.3.root");
+    TFile *file5 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/focal/new_output_alice_focal_4.3-5.3.root");
+    TFile *file6 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/focal/new_output_alice_focal_small_rectangle.root");
     
     TH1F *h_invmass_photons_ALL = (TH1F*)file1->Get(histogram_path);
     TH1F *h_invmass_photons_etav1 = (TH1F*)file2->Get(histogram_path);
-    TH1F *h_invmass_photons_etav2 = (TH1F*)file3->Get(histogram_path);
-    TH1F *h_invmass_photons_rectangle = (TH1F*)file4->Get(histogram_path);
+    TH1F *h_invmass_photons_big_rectangle = (TH1F*)file3->Get(histogram_path);
+    TH1F *h_invmass_photons_etav2 = (TH1F*)file4->Get(histogram_path);
+    TH1F *h_invmass_photons_etav3 = (TH1F*)file5->Get(histogram_path);
+    TH1F *h_invmass_photons_small_rectangle = (TH1F*)file6->Get(histogram_path);
 
     TH1F *h_invmass_photons_ALLpt1 = (TH1F*)file1->Get(histogram_path_pt1);
     TH1F *h_invmass_photons_etav1pt1 = (TH1F*)file2->Get(histogram_path_pt1);
-    TH1F *h_invmass_photons_etav2pt1 = (TH1F*)file3->Get(histogram_path_pt1);
-    TH1F *h_invmass_photons_rectanglept1 = (TH1F*)file4->Get(histogram_path_pt1);
+    TH1F *h_invmass_photons_big_rectanglept1 = (TH1F*)file3->Get(histogram_path_pt1);
+    TH1F *h_invmass_photons_etav2pt1 = (TH1F*)file4->Get(histogram_path_pt1);
+    TH1F *h_invmass_photons_etav3pt1 = (TH1F*)file5->Get(histogram_path_pt1);
+    TH1F *h_invmass_photons_small_rectanglept1 = (TH1F*)file6->Get(histogram_path_pt1);
 
     TH1F *h_invmass_photons_ALLpt2 = (TH1F*)file1->Get(histogram_path_pt2);
     TH1F *h_invmass_photons_etav1pt2 = (TH1F*)file2->Get(histogram_path_pt2);
-    TH1F *h_invmass_photons_etav2pt2 = (TH1F*)file3->Get(histogram_path_pt2);
-    TH1F *h_invmass_photons_rectanglept2 = (TH1F*)file4->Get(histogram_path_pt2);
+    TH1F *h_invmass_photons_big_rectanglept2 = (TH1F*)file3->Get(histogram_path_pt2);
+    TH1F *h_invmass_photons_etav2pt2 = (TH1F*)file4->Get(histogram_path_pt2);
+    TH1F *h_invmass_photons_etav3pt2 = (TH1F*)file5->Get(histogram_path_pt2);
+    TH1F *h_invmass_photons_small_rectanglept2 = (TH1F*)file6->Get(histogram_path_pt2);
 
     /////////==================================================/////////
     /////////================LUMINOSITY SCALING================/////////
@@ -79,25 +87,31 @@ void focal(){
     // L_mc = N_mc / sigma_mc
     // scale = L_exp / L_mc = L_exp * sigma_mc / N_mc
     
-    // sigma_mc = 165.5545 nb
+    // sigma_mc = 216.9168 nb
     
     
-    double scale_photons = 165.5545* exp_lumi / 10000;
+    double scale_photons = 216.9168 * exp_lumi / 50000;
 
 	correct_hist(h_invmass_photons_ALL, scale_photons, kBlack);
 	correct_hist(h_invmass_photons_etav1, scale_photons, kBlue);
+    correct_hist(h_invmass_photons_big_rectangle, scale_photons, kBlue+2);
 	correct_hist(h_invmass_photons_etav2, scale_photons, kRed+1);
-    correct_hist(h_invmass_photons_rectangle, scale_photons, kGreen+1);
+    correct_hist(h_invmass_photons_etav3, scale_photons, kGreen);
+    correct_hist(h_invmass_photons_small_rectangle, scale_photons, kGreen+2);
 
     correct_hist(h_invmass_photons_ALLpt1, scale_photons, kBlack);
-    correct_hist(h_invmass_photons_etav1pt1, scale_photons, kBlue);
-    correct_hist(h_invmass_photons_etav2pt1, scale_photons, kRed+1);
-    correct_hist(h_invmass_photons_rectanglept1, scale_photons, kGreen+1);
+	correct_hist(h_invmass_photons_etav1pt1, scale_photons, kBlue);
+    correct_hist(h_invmass_photons_big_rectanglept1, scale_photons, kBlue+2);
+	correct_hist(h_invmass_photons_etav2pt1, scale_photons, kRed+1);
+    correct_hist(h_invmass_photons_etav3pt1, scale_photons, kGreen);
+    correct_hist(h_invmass_photons_small_rectanglept1, scale_photons, kGreen+2);
 
     correct_hist(h_invmass_photons_ALLpt2, scale_photons, kBlack);
-    correct_hist(h_invmass_photons_etav1pt2, scale_photons, kBlue);
-    correct_hist(h_invmass_photons_etav2pt2, scale_photons, kRed+1);
-    correct_hist(h_invmass_photons_rectanglept2, scale_photons, kGreen+1);
+	correct_hist(h_invmass_photons_etav1pt2, scale_photons, kBlue);
+    correct_hist(h_invmass_photons_big_rectanglept2, scale_photons, kBlue+2);
+	correct_hist(h_invmass_photons_etav2pt2, scale_photons, kRed+1);
+    correct_hist(h_invmass_photons_etav3pt2, scale_photons, kGreen);
+    correct_hist(h_invmass_photons_small_rectanglept2, scale_photons, kGreen+2);
 
 	/////////==================================================/////////
 	/////////================PLOTTING AND SAVING================/////////
@@ -117,17 +131,17 @@ void focal(){
     line4GeV->SetLineWidth(3);
 
 	h_invmass_photons_ALL->Draw();
-	h_invmass_photons_etav1->Draw("same");
+    h_invmass_photons_big_rectangle->Draw("same");
 	h_invmass_photons_etav2->Draw("same");
-    h_invmass_photons_rectangle->Draw("same");
+    h_invmass_photons_small_rectangle->Draw("same");
     line2GeV->Draw();
     line4GeV->Draw();
 
 	auto leg = new TLegend(0.48, 0.45, 0.7, 0.7);
     leg->AddEntry(h_invmass_photons_ALL,"#gamma#gamma#rightarrow#gamma#gamma");
-    leg->AddEntry(h_invmass_photons_etav1, "3.4 < #eta^{#gamma1,#gamma2} < 5.3");
-    leg->AddEntry(h_invmass_photons_etav2,"4.3 < #eta^{#gamma1,#gamma2} < 5.3");
-    leg->AddEntry(h_invmass_photons_rectangle,"|y_{#gamma1,#gamma2}| < 31.2 cm, #eta^{#gamma1,#gamma2} < 5.3");
+    leg->AddEntry(h_invmass_photons_big_rectangle,"|y^{#gamma1,#gamma2}| < 50.5 cm, #eta^{#gamma1,#gamma2} < 5.3");
+    leg->AddEntry(h_invmass_photons_etav2,"3.4 < #eta^{#gamma1,#gamma2} < 5.3");
+    leg->AddEntry(h_invmass_photons_small_rectangle,"|y^{#gamma1,#gamma2}| < 31.2 cm, #eta^{#gamma1,#gamma2} < 5.3");
     
     leg->SetFillColor(10);
     leg->SetBorderSize(0);
@@ -144,20 +158,26 @@ void focal(){
 	std::cout << "Expected luminosity: " << exp_lumi << "/nb" << std::endl;
     std::cout << "\n====== Invariant Mass > 1 GeV ======" << std::endl;
 	std::cout << "Liczba przypadków ALL: " << h_invmass_photons_ALL->Integral() << std::endl;
-	std::cout << "Liczba przypadków 3.4 < eta < 5.3: " << h_invmass_photons_etav1->Integral() << std::endl;
-	std::cout << "Liczba przypadków 4.3 < eta < 5.3: " << h_invmass_photons_etav2->Integral() << std::endl;
-    std::cout << "Liczba przypadków w prostokacie |y| < 31.2 cm: " << h_invmass_photons_rectangle->Integral() << std::endl;
+	std::cout << "Liczba przypadków 3.2 < eta < 5.3: " << h_invmass_photons_etav1->Integral() << std::endl;
+    std::cout << "Liczba przypadków w prostokacie |y| < 50.5 cm: " << h_invmass_photons_big_rectangle->Integral() << std::endl;
+	std::cout << "Liczba przypadków 3.4 < eta < 5.3: " << h_invmass_photons_etav2->Integral() << std::endl;
+    std::cout << "Liczba przypadków 4.3 < eta < 5.3: " << h_invmass_photons_etav3->Integral() << std::endl;
+    std::cout << "Liczba przypadków w prostokacie |y| < 31.2 cm: " << h_invmass_photons_small_rectangle->Integral() << std::endl;
 
     std::cout << "\n====== Invariant Mass > 2 GeV ======" << std::endl;
 	std::cout << "Liczba przypadków ALL: " << h_invmass_photons_ALLpt1->Integral() << std::endl;
-    std::cout << "Liczba przypadków 3.4 < eta < 5.3: " << h_invmass_photons_etav1pt1->Integral() << std::endl;
-	std::cout << "Liczba przypadków 4.3 < eta < 5.3: " << h_invmass_photons_etav2pt1->Integral() << std::endl;
-    std::cout << "Liczba przypadków w prostokacie |y| < 31.2 cm: " << h_invmass_photons_rectanglept1->Integral() << std::endl;
+    std::cout << "Liczba przypadków 3.2 < eta < 5.3: " << h_invmass_photons_etav1pt1->Integral() << std::endl;
+    std::cout << "Liczba przypadków w prostokacie |y| < 50.5 cm: " << h_invmass_photons_big_rectanglept1->Integral() << std::endl;
+    std::cout << "Liczba przypadków 3.4 < eta < 5.3: " << h_invmass_photons_etav2pt1->Integral() << std::endl;
+	std::cout << "Liczba przypadków 4.3 < eta < 5.3: " << h_invmass_photons_etav3pt1->Integral() << std::endl;
+    std::cout << "Liczba przypadków w prostokacie |y| < 31.2 cm: " << h_invmass_photons_small_rectanglept1->Integral() << std::endl;
 
     std::cout << "\n====== Invariant Mass > 4 GeV ======" << std::endl;
     std::cout << "Liczba przypadków ALL: " << h_invmass_photons_ALLpt2->Integral() << std::endl;
-    std::cout << "Liczba przypadków 3.4 < eta < 5.3: " << h_invmass_photons_etav1pt2->Integral() << std::endl;
-	std::cout << "Liczba przypadków 4.3 < eta < 5.3: " << h_invmass_photons_etav2pt2->Integral() << std::endl;
-    std::cout << "Liczba przypadków w prostokacie |y| < 31.2 cm: " << h_invmass_photons_rectanglept2->Integral() << std::endl;
+    std::cout << "Liczba przypadków 3.2 < eta < 5.3: " << h_invmass_photons_etav1pt2->Integral() << std::endl;
+    std::cout << "Liczba przypadków w prostokacie |y| < 50.5 cm: " << h_invmass_photons_big_rectanglept2->Integral() << std::endl;
+	std::cout << "Liczba przypadków 3.4 < eta < 5.3: " << h_invmass_photons_etav2pt2->Integral() << std::endl;
+    std::cout << "Liczba przypadków 4.3 < eta < 5.3: " << h_invmass_photons_etav3pt2->Integral() << std::endl;
+    std::cout << "Liczba przypadków w prostokacie |y| < 31.2 cm: " << h_invmass_photons_small_rectanglept2->Integral() << std::endl;
 }
 

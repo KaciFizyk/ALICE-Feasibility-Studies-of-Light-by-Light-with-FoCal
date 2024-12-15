@@ -1,7 +1,7 @@
 /////////==================================================/////////
 /////////=================global variables=================/////////
 /////////==================================================/////////
-double exp_lumi = 6; //expected luminosity
+double exp_lumi = 4.5; //expected luminosity
 const TString histogram_path = "/Entries_without_showering/Without_Cut/h_invmass"; //path inside root file
 /////////==================================================/////////
 
@@ -43,17 +43,17 @@ void draw_ALICE_text(){
     ALICE_Text.SetTextFont(32);
     ALICE_Text.DrawLatexNDC(0.25, 0.84, "#sqrt{s_{NN}}= 5.36 TeV, UPC");
     ALICE_Text.DrawLatexNDC(0.25,0.78, "|#eta^{#gamma1}| < 0.9,   3.2 < #eta^{#gamma2} < 5.8");
-    TString luminosity_text = Form("L = %.0f nb^{-1}", exp_lumi);
+    TString luminosity_text = Form("L = %.1f nb^{-1}", exp_lumi);
     ALICE_Text.DrawLatexNDC(0.25, 0.73, luminosity_text);
 }
 
 void barfoc(){
 	/////////==================================================/////////
 	/////////================OPENING HISTOGRAMS================/////////
-	TFile *file1 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barfoc/new_output_alice_barfoc_ALL.root");
-    TFile *file2 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barfoc/new_output_alice_barfoc_PHOS.root");
-    TFile *file3 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barfoc/new_output_alice_barfoc_EMCAL.root");
-	TFile *file4 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barfoc/new_output_alice_barfoc_PCM95.root");
+	TFile *file1 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barfoc/new_output_alice_barfoc_ALL.root");
+    TFile *file2 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barfoc/new_output_alice_barfoc_PHOS.root");
+    TFile *file3 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barfoc/new_output_alice_barfoc_EMCAL.root");
+	TFile *file4 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barfoc/new_output_alice_barfoc_PCM95.root");
     
     TH1F *h_invmass_photons_ALL = (TH1F*)file1->Get(histogram_path);
     TH1F *h_invmass_photons_PHOS = (TH1F*)file2->Get(histogram_path);
@@ -76,7 +76,7 @@ void barfoc(){
     double scale_photons = 82.02433* exp_lumi / 10000;
 
 	correct_hist(h_invmass_photons_ALL, scale_photons, kBlack);
-	//correct_hist(h_invmass_photons_PHOS, scale_photons, kGreen+1);
+	correct_hist(h_invmass_photons_PHOS, scale_photons, kGreen+1);
 	correct_hist(h_invmass_photons_EMCAL, scale_photons, kRed+1);
 	correct_hist(h_invmass_photons_PCM95, scale_photons, kBlue+1);
 
@@ -86,7 +86,7 @@ void barfoc(){
 	TCanvas *c = new TCanvas("c", "hist", 800, 600);
 	c->SetLogy();
 
-	TString file_name = Form("focal_barrel_%.0fL.png", exp_lumi); // name of png output file
+	TString file_name = Form("superchic_focal_barrel_%.0fL.png", exp_lumi); // name of png output file
 	
 	h_invmass_photons_ALL->Draw();
 	//h_invmass_photons_PHOS->Draw("same");
@@ -115,7 +115,7 @@ void barfoc(){
 	std::cout << "Liczba przypadków ALL: " << h_invmass_photons_ALL->Integral() << std::endl;
 	std::cout << "Liczba przypadków PCM95: " << h_invmass_photons_PCM95->Integral() << std::endl;
 	std::cout << "Liczba przypadków EMCAL: " << h_invmass_photons_EMCAL->Integral() << std::endl;
-	//std::cout << "Liczba przypadków PHOS: " << h_invmass_photons_PHOS->Integral() << std::endl;
+	std::cout << "Liczba przypadków PHOS: " << h_invmass_photons_PHOS->Integral() << std::endl;
 
 }
 

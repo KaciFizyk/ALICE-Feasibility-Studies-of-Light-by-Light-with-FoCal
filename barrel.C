@@ -50,14 +50,14 @@ void draw_ALICE_text(){
 void barrel(){
 	/////////==================================================/////////
 	/////////================OPENING HISTOGRAMS================/////////
-	TFile *file1 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_ALL.root");
-    TFile *file2 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_PHOS.root");
-    TFile *file3 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_EMCAL.root");
-	TFile *file4 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_PCM95.root");
-    TFile *file5 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_EMCALPHOS.root");
-    TFile *file6 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_PCMEMCAL.root");
-    TFile *file7 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_PCMPHOS.root");
-	TFile *file8 = TFile::Open("/home/kzajac/analysis_lbl/part2/Outputs/barrel/new_output_alice_barrel_EMCALtrig.root");
+	TFile *file1 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_ALL.root");
+    TFile *file2 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_PHOS.root");
+    TFile *file3 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_EMCAL.root");
+	TFile *file4 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_PCM95.root");
+    TFile *file5 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_EMCALPHOS.root");
+    TFile *file6 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_PCMEMCAL.root");
+    TFile *file7 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_PCMPHOS.root");
+	TFile *file8 = TFile::Open("/home/kzajac/ALICE/superchic/Outputs/barrel/new_output_alice_barrel_EMCALtrig.root");
     
     TH1F *h_invmass_photons_ALL = (TH1F*)file1->Get(histogram_path);
     TH1F *h_invmass_photons_PHOS = (TH1F*)file2->Get(histogram_path);
@@ -84,13 +84,13 @@ void barrel(){
     double scale_photons = 2332.226* exp_lumi / 50000;
 
 	correct_hist(h_invmass_photons_ALL, scale_photons, kBlack);
-	//correct_hist(h_invmass_photons_PHOS, scale_photons, kGreen+1);
+	correct_hist(h_invmass_photons_PHOS, scale_photons, kGreen+1);
 	correct_hist(h_invmass_photons_EMCAL, scale_photons, kRed+1);
-	correct_hist(h_invmass_photons_PCM95, scale_photons, kGreen+2);
-    //correct_hist(h_invmass_photons_EMCALPHOS, scale_photons, kBlue+1);
-	correct_hist(h_invmass_photons_PCMEMCAL, scale_photons, kMagenta);
-	//correct_hist(h_invmass_photons_PCMPHOS, scale_photons, kCyan+1);
-	correct_hist(h_invmass_photons_EMCALtrig, scale_photons, kBlue+1);
+	correct_hist(h_invmass_photons_PCM95, scale_photons, kBlue+1);
+    correct_hist(h_invmass_photons_EMCALPHOS, scale_photons, kOrange+1);
+	correct_hist(h_invmass_photons_PCMEMCAL, scale_photons, kGreen+1);
+	correct_hist(h_invmass_photons_PCMPHOS, scale_photons, kCyan+1);
+	correct_hist(h_invmass_photons_EMCALtrig, scale_photons, kMagenta);
 
 	/////////==================================================/////////
 	/////////================PLOTTING AND SAVING================/////////
@@ -98,7 +98,7 @@ void barrel(){
 	TCanvas *c = new TCanvas("c", "hist", 800, 600);
 	c->SetLogy();
 
-	TString file_name = Form("barrel_%.0fL.png", exp_lumi); // name of png output file
+	TString file_name = Form("superchic_barrel_%.0fL.png", exp_lumi); // name of png output file
 	
 	h_invmass_photons_ALL->Draw();
 	h_invmass_photons_EMCAL->Draw("same");
@@ -130,14 +130,14 @@ void barrel(){
     delete c;
 
 	std::cout << "Expected luminosity: " << exp_lumi << "/nb" << std::endl;
-	std::cout << "Liczba przypadków ALL: " << h_invmass_photons_ALL->Integral() << std::endl;
-	std::cout << "Liczba przypadków PCM: " << h_invmass_photons_PCM95->Integral() << std::endl;
-	std::cout << "Liczba przypadków EMCAL: " << h_invmass_photons_EMCAL->Integral() << std::endl;
-	//std::cout << "Liczba przypadków PHOS: " << h_invmass_photons_PHOS->Integral() << std::endl;
-    //std::cout << "Liczba przypadków EMCAL+PHOS: " << h_invmass_photons_EMCALPHOS->Integral() << std::endl;
-	std::cout << "Liczba przypadków PCM+EMCAL: " << h_invmass_photons_PCMEMCAL->Integral() << std::endl;
-	//std::cout << "Liczba przypadków PCM+PHOS: " << h_invmass_photons_PCMPHOS->Integral() << std::endl;
-	std::cout << "Liczba przypadków EMCALtrigger: " << h_invmass_photons_EMCALtrig->Integral() << std::endl;
+	std::cout << "Liczba przypadków ALL: " << h_invmass_photons_ALL->Integral() << " + niewidoczne: " << h_invmass_photons_ALL->GetEntries()*scale_photons << std::endl;
+	std::cout << "Liczba przypadków PCM: " << h_invmass_photons_PCM95->Integral() << " + niewidoczne: " << h_invmass_photons_PCM95->GetEntries()*scale_photons << std::endl;
+	std::cout << "Liczba przypadków EMCAL: " << h_invmass_photons_EMCAL->Integral() << " + niewidoczne: " << h_invmass_photons_EMCAL->GetEntries()*scale_photons << std::endl;
+	std::cout << "Liczba przypadków PHOS: " << h_invmass_photons_PHOS->Integral() << " + niewidoczne: " << h_invmass_photons_PHOS->GetEntries()*scale_photons << std::endl;
+    std::cout << "Liczba przypadków EMCAL+PHOS: " << h_invmass_photons_EMCALPHOS->Integral() << " + niewidoczne: " << h_invmass_photons_EMCALPHOS->GetEntries()*scale_photons << std::endl;
+	std::cout << "Liczba przypadków PCM+EMCAL: " << h_invmass_photons_PCMEMCAL->Integral() << " + niewidoczne: " << h_invmass_photons_PCMEMCAL->GetEntries()*scale_photons << std::endl;
+	std::cout << "Liczba przypadków PCM+PHOS: " << h_invmass_photons_PCMPHOS->Integral() << " + niewidoczne: " << h_invmass_photons_PCMPHOS->GetEntries()*scale_photons << std::endl;
+	std::cout << "Liczba przypadków EMCALtrigger: " << h_invmass_photons_EMCALtrig->Integral() << " + niewidoczne: " << h_invmass_photons_EMCALtrig->GetEntries()*scale_photons << std::endl;
 
 }
 
