@@ -1,0 +1,8 @@
+#!/bin/bash
+if [ "" -ne 2 ]; then
+  echo "Usage: ./hepmc_to_root input_file output_file"
+  exit 1
+fi
+mkdir -p ../Inputs
+OUTPUT_FILE=../Inputs/$(basename $2)
+python3 $(dirname $0)/hepmc_to_root.py "$1" "$OUTPUT_FILE"
